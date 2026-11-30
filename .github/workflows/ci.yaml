@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  build:
+    name: Flutter CI
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Create CI env file from example
+        # In CI, secrets come from GitHub Actions secrets injected as env vars.
+        # We copy the example template and let the dart-define step override.
+        run: cp .env.dev.example .env.dev
+
+      - name: Generate code (Drift + l10n)
+        run: |
+          dart run build_runner build --delete-conflicting-outputs
+          flutter gen-l10n
+
+      - name: Format check
+        run: dart format --set-exit-if-changed lib/ test/
+
+      - name: Analyze
+        run: flutter analyze
+
+      - name: Install SQLite for Drift tests
+        run: sudo apt-get update && sudo apt-get install -y libsqlite3-dev
+
+      - name: Test with coverage
+        run: flutter test --coverage
+
+      - name: Coverage threshold
+        run: |
+          # Install lcov on ubuntu
+          sudo apt-get install -y lcov
+          # Remove generated files from coverage
+          lcov --remove coverage/lcov.info \
+            '**/*.g.dart' \
+            '**/l10n/**' \
+            --output-file coverage/lcov_filtered.info
+          # Check total line coverage >= 70%
+          COVERAGE=$(lcov --summary coverage/lcov_filtered.info 2>&1 \
+            | grep "lines" | grep -o '[0-9]*\.[0-9]*%' | head -1 | tr -d '%')
+          echo "Coverage: $COVERAGE%"
+          awk "BEGIN { exit ($COVERAGE < 70) }" || \
+            (echo "Coverage $COVERAGE% is below the 70% threshold" && exit 1)
+
+      - name: Upload coverage
+        uses: codecov/codecov-action@v4
+        with:
+          file: coverage/lcov_filtered.info
+          fail_ci_if_error: false

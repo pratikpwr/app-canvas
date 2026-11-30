@@ -1,0 +1,60 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "app (dev)",
+            "request": "launch",
+            "type": "dart",
+            "toolArgs": [
+                "--flavor",
+                "dev",
+                "--dart-define-from-file=.env.dev"
+            ]
+        },
+        {
+            "name": "app (staging)",
+            "request": "launch",
+            "type": "dart",
+            "toolArgs": [
+                "--flavor",
+                "staging",
+                "--dart-define-from-file=.env.staging"
+            ]
+        },
+        {
+            "name": "app (prod)",
+            "request": "launch",
+            "type": "dart",
+            "toolArgs": [
+                "--flavor",
+                "prod",
+                "--dart-define-from-file=.env.prod"
+            ]
+        },
+        {
+            "name": "app (dev, profile mode)",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "profile",
+            "toolArgs": [
+                "--flavor",
+                "dev",
+                "--dart-define-from-file=.env.dev"
+            ]
+        },
+        {
+            "name": "app (dev, release mode)",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "release",
+            "toolArgs": [
+                "--flavor",
+                "dev",
+                "--dart-define-from-file=.env.dev"
+            ]
+        }
+    ]
+}

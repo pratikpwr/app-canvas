@@ -1,0 +1,115 @@
+{
+  "@@locale": "en",
+  "appTitle": "Canvas",
+  "@appTitle": {
+    "description": "The title of the application."
+  },
+  "home": "Home",
+  "@home": {
+    "description": "Home screen label."
+  },
+  "settings": "Settings",
+  "@settings": {
+    "description": "Settings screen label."
+  },
+  "theme": "Theme",
+  "@theme": {
+    "description": "Theme setting label."
+  },
+  "language": "Language",
+  "@language": {
+    "description": "Language setting label."
+  },
+  "themeSystem": "System Default",
+  "@themeSystem": {
+    "description": "System default theme option."
+  },
+  "themeLight": "Light",
+  "@themeLight": {
+    "description": "Light theme option."
+  },
+  "themeDark": "Dark",
+  "@themeDark": {
+    "description": "Dark theme option."
+  },
+  "login": "Login",
+  "@login": {
+    "description": "Login button label."
+  },
+  "logout": "Logout",
+  "@logout": {
+    "description": "Logout button label."
+  },
+  "email": "Email",
+  "@email": {
+    "description": "Email field label."
+  },
+  "password": "Password",
+  "@password": {
+    "description": "Password field label."
+  },
+  "errorGeneric": "Something went wrong. Please try again.",
+  "@errorGeneric": {
+    "description": "Generic error message."
+  },
+  "errorNetwork": "No internet connection.",
+  "@errorNetwork": {
+    "description": "Network error message."
+  },
+  "errorServer": "Server error. Please try again later.",
+  "@errorServer": {
+    "description": "Server error message."
+  },
+  "retry": "Retry",
+  "@retry": {
+    "description": "Retry button label."
+  },
+  "emptyStateTitle": "Nothing here yet",
+  "@emptyStateTitle": {
+    "description": "Empty state title."
+  },
+  "emptyStateMessage": "Check back later.",
+  "@emptyStateMessage": {
+    "description": "Empty state message."
+  },
+  "loading": "Loading…",
+  "@loading": {
+    "description": "Loading indicator label."
+  },
+  "welcomeTitle": "Welcome to Canvas",
+  "@welcomeTitle": {
+    "description": "Welcome message on home screen."
+  },
+  "welcomeSubtitle": "Build your own mini apps with an AI agent.",
+  "@welcomeSubtitle": {
+    "description": "Welcome subtitle on home screen."
+  },
+  "analyticsConsent": "Help improve this app by sharing anonymous usage data.",
+  "@analyticsConsent": {
+    "description": "Analytics consent message."
+  },
+  "accept": "Accept",
+  "@accept": {
+    "description": "Accept button label."
+  },
+  "decline": "Decline",
+  "@decline": {
+    "description": "Decline button label."
+  },
+  "canvasEmptyTitle": "Your canvas is empty",
+  "@canvasEmptyTitle": {
+    "description": "Empty canvas title."
+  },
+  "canvasEmptyMessage": "Ask the agent to build your first mini app.",
+  "@canvasEmptyMessage": {
+    "description": "Empty canvas message."
+  },
+  "aiModel": "AI model",
+  "@aiModel": {
+    "description": "AI model settings label."
+  },
+  "aiModelSubtitle": "Provider, model and API key",
+  "@aiModelSubtitle": {
+    "description": "AI model settings subtitle."
+  }
+}

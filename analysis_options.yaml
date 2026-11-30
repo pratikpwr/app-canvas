@@ -1,0 +1,55 @@
+include: package:very_good_analysis/analysis_options.yaml
+
+analyzer:
+  exclude:
+    - '**/*.g.dart'
+    - '**/*.gen.dart'
+    - 'lib/l10n/app_localizations*.dart'
+    - 'test/.test_coverage.dart'
+  errors:
+    missing_required_param: error
+    missing_return: error
+
+linter:
+  rules:
+    # Disabled — too strict for a reusable starter template
+    public_member_api_docs: false
+    # Allow flexible line lengths; dart formatter still wraps at 80
+    lines_longer_than_80_chars: false
+    # Import ordering is team-style; not enforced by linter
+    directives_ordering: false
+    # Allow catch without 'on' in top-level error boundaries
+    avoid_catches_without_on_clauses: false
+    # GetIt cascade style (..) diverges from cascade_invocations expectations
+    cascade_invocations: false
+    # Allow non-Flutter-style TODO comments in starter scaffolding
+    flutter_style_todos: false
+    # Static getters are valid factory patterns in token / theme classes
+    prefer_constructors_over_static_methods: false
+    # UseCase single-method interface is the Clean Architecture contract
+    one_member_abstracts: false
+    # Generic type parameter 'Type' is conventional in UseCase interfaces
+    avoid_types_as_parameter_names: false
+    # Cross-file doc comment references (valid cross-package links)
+    comment_references: false
+    # pubspec sections are intentionally grouped, not sorted globally
+    sort_pub_dependencies: false
+    # Code block language warnings in doc comments
+    missing_code_block_language_in_doc_comment: false
+    # Ignore comment documentation is optional in this template
+    document_ignores: false
+    # Private constructor fields may be assigned; prefer_initializing_formals
+    # would require renaming private fields to their public names
+    prefer_initializing_formals: false
+    # Redundant argument values are explicit for clarity in configurations
+    avoid_redundant_argument_values: false
+    # Omit local var types where type is clear from context
+    omit_local_variable_types: false
+    # Unnecessary null checks are safe to keep for defensive clarity
+    unnecessary_null_checks: false
+    # Leading underscores in local variables are used for unused params
+    no_leading_underscores_for_local_identifiers: false
+    # Multiple underscores (_) in unused params
+    unnecessary_underscores: false
+    # Discarded futures in void fire-and-forget methods are intentional
+    discarded_futures: false

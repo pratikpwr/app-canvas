@@ -1,0 +1,8 @@
+{
+  "FLAVOR": "dev",
+  "APP_NAME": "Canvas Dev",
+  "API_BASE_URL": "https://api-dev.example.com",
+  "SENTRY_DSN": "",
+  "ENABLE_SENTRY": "false",
+  "ENABLE_ANALYTICS": "true"
+}

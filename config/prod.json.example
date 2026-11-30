@@ -1,0 +1,8 @@
+{
+  "FLAVOR": "prod",
+  "APP_NAME": "Canvas",
+  "API_BASE_URL": "https://api.example.com",
+  "SENTRY_DSN": "https://your-key@sentry.io/your-project-id",
+  "ENABLE_SENTRY": "true",
+  "ENABLE_ANALYTICS": "true"
+}

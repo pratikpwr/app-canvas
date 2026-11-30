@@ -1,0 +1,80 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# The .vscode folder contains launch configuration and tasks you configure in
+# VS Code which you may wish to be included in version control, so this line
+# is commented out by default.
+#.vscode/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+/coverage/
+
+# Symbolication related
+app.*.symbols
+
+# Obfuscation related
+app.*.map.json
+
+# Android Studio will place build artifacts here
+/android/app/debug
+/android/app/profile
+/android/app/release
+
+# ── Secrets & keystores ─────────────────────────────────────────────────────
+*.keystore
+*.jks
+*.p12
+*.pfx
+key.properties
+/android/key.properties
+
+# ── Environment / secrets (.env files) ──────────────────────────────────────
+# Real env files are NEVER committed — they may contain secrets.
+# Copy the matching .env.*.example file and fill in your values.
+.env
+.env.local
+.env.dev
+.env.staging
+.env.prod
+# Allow committed example templates
+!.env.*.example
+
+# Google Services / Firebase (add to version control only if project is private)
+google-services.json
+GoogleService-Info.plist
+
+# Legacy JSON config files with real secrets (commit only the *.example versions)
+/config/prod.json
+/config/staging.json
+
+# Drift WASM assets (download from releases; not committed)
+/web/sqlite3.wasm
+/web/drift_worker.dart.js
+
+# Release debug symbols (too large for VCS)
+/build/app/outputs/mapping/
+
