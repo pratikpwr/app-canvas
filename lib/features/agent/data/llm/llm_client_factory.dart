@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 
 import 'package:app/features/agent/data/llm/anthropic_client.dart';
+import 'package:app/features/agent/data/llm/gemini_client.dart';
 import 'package:app/features/agent/data/llm/openai_client.dart';
 import 'package:app/features/agent/domain/entities/llm_settings.dart';
 import 'package:app/features/agent/domain/repositories/llm_client.dart';
@@ -18,6 +19,11 @@ class LlmClientFactory {
             baseUrl: settings.effectiveBaseUrl,
           ),
         LlmProvider.openai => OpenAiClient(
+            dio: _dio,
+            apiKey: settings.apiKey.trim(),
+            baseUrl: settings.effectiveBaseUrl,
+          ),
+        LlmProvider.gemini => GeminiClient(
             dio: _dio,
             apiKey: settings.apiKey.trim(),
             baseUrl: settings.effectiveBaseUrl,

@@ -4,6 +4,7 @@ import 'package:equatable/equatable.dart';
 enum LlmProvider {
   anthropic(
     label: 'Claude (Anthropic)',
+    shortLabel: 'Claude',
     defaultModel: 'claude-sonnet-5-5',
     defaultBaseUrl: 'https://api.anthropic.com',
     suggestedModels: [
@@ -15,19 +16,35 @@ enum LlmProvider {
   ),
   openai(
     label: 'OpenAI',
+    shortLabel: 'OpenAI',
     defaultModel: 'gpt-6.2-astra',
     defaultBaseUrl: 'https://api.openai.com/v1',
     suggestedModels: ['gpt-6.2-astra', 'gpt-6-luna'],
+  ),
+  gemini(
+    label: 'Gemini (Google)',
+    shortLabel: 'Gemini',
+    defaultModel: 'gemini-3.8-flash',
+    defaultBaseUrl: 'https://generativelanguage.googleapis.com',
+    suggestedModels: [
+      'gemini-3.8-flash',
+      'gemini-4-argon',
+      'gemini-3.5-flash-lite',
+    ],
   );
 
   const LlmProvider({
     required this.label,
+    required this.shortLabel,
     required this.defaultModel,
     required this.defaultBaseUrl,
     required this.suggestedModels,
   });
 
   final String label;
+
+  /// A short name for narrow controls, such as a segmented button.
+  final String shortLabel;
   final String defaultModel;
   final String defaultBaseUrl;
   final List<String> suggestedModels;

@@ -97,7 +97,8 @@ class _AiSettingsViewState extends State<_AiSettingsView> {
                     for (final provider in LlmProvider.values)
                       ButtonSegment(
                         value: provider,
-                        label: Text(provider.label),
+                        label: Text(provider.shortLabel),
+                        tooltip: provider.label,
                       ),
                   ],
                   selected: {_provider},
@@ -156,10 +157,16 @@ class _AiSettingsViewState extends State<_AiSettingsView> {
                     labelText: 'Base URL (optional)',
                     hintText: _provider.defaultBaseUrl,
                     border: const OutlineInputBorder(),
-                    helperText: _provider == LlmProvider.openai
-                        ? 'Any endpoint that is compatible with the OpenAI '
-                            'Chat Completions API works.'
-                        : 'Leave empty to use the Claude API.',
+                    helperText: switch (_provider) {
+                      LlmProvider.openai =>
+                        'Any endpoint that is compatible with the OpenAI '
+                            'Chat Completions API works.',
+                      LlmProvider.anthropic =>
+                        'Leave empty to use the Claude API.',
+                      LlmProvider.gemini =>
+                        'Leave empty to use the Gemini API. Get a key in '
+                            'Google AI Studio.',
+                    },
                     helperMaxLines: 2,
                   ),
                 ),

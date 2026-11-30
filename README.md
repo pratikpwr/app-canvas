@@ -11,7 +11,7 @@ Canvas uses the `flutter-starter-app` template: Clean Architecture, BLoC, GetIt,
 ## What it does
 
 1. You type a request, for example "Build an expense tracker with categories".
-2. The agent (Claude or OpenAI) plans the collections and the screen.
+2. The agent (Claude, OpenAI or Gemini) plans the collections and the screen.
 3. The agent calls the `create_app` tool. Canvas checks the input and saves it.
 4. The new mini app shows on the canvas (home screen). You open it and use it offline.
 5. Later you ask "What did I spend on food this week?". The agent reads the shared store and answers.
@@ -24,7 +24,7 @@ On the first launch, Canvas adds a sample To-Do mini app. The runtime works befo
 
 ```
             ┌──────────────── Canvas (Flutter host) ────────────────┐
- Chat ───▶  │ AgentRunner ─▶ LlmClient (Claude / OpenAI)            │
+ Chat ───▶  │ AgentRunner ─▶ LlmClient (Claude / OpenAI / Gemini)   │
             │      │                                                │
             │      ▼ tool calls                                     │
             │ AgentToolbox ─▶ MiniAppBuilder ─▶ SpecValidator        │
@@ -110,7 +110,7 @@ If a tool input is wrong, the tool returns an error result. The model reads the 
 ### Prerequisites
 
 - Flutter 3.44 or later, Dart 3.12 or later
-- An API key for Claude or OpenAI
+- An API key for Claude, OpenAI or Gemini
 
 ### First-time setup
 
@@ -140,7 +140,7 @@ flutter run --flavor dev --dart-define-from-file=.env.dev
 ### Connect a model
 
 1. Open Settings > AI model.
-2. Select Claude (Anthropic) or OpenAI.
+2. Select Claude, OpenAI or Gemini.
 3. Enter the API key. Change the model if you want.
 4. Tap Save.
 
@@ -148,8 +148,11 @@ flutter run --flavor dev --dart-define-from-file=.env.dev
 |---|---|---|
 | Claude | `claude-sonnet-5-5` | Messages API, `anthropic-version: 2026-10-21` |
 | OpenAI | `gpt-6.2-astra` | Chat Completions API |
+| Gemini | `gemini-3.8-flash` | Gemini API `generateContent` (`v1beta`) |
 
 For OpenAI, you can set a different base URL. Any endpoint that is compatible with Chat Completions works.
+
+Get a Gemini key in Google AI Studio. Gemini 3 and later models return a thought signature with each tool call. The Gemini client keeps the original model parts and sends them back unchanged, because the API rejects a tool loop without them.
 
 ---
 
@@ -165,7 +168,7 @@ The data store, builder and agent tests use an in-memory SQLite database. macOS 
 |---|---|
 | `test/features/data_store/` | Value conversion, schema rules, queries, the Drift repository |
 | `test/features/mini_apps/` | The spec validator and the builder |
-| `test/features/agent/` | Message conversion for both providers, the tools, the agent loop |
+| `test/features/agent/` | Message conversion for all three providers, the tools, the agent loop |
 
 ---
 

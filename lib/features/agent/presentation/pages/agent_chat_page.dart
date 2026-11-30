@@ -379,7 +379,8 @@ class _SetupBanner extends StatelessWidget {
         leading: const Icon(Icons.key_outlined),
         title: const Text('Connect a model'),
         subtitle: const Text(
-          'Add a Claude or OpenAI API key. The key stays on this device.',
+          'Add a Claude, OpenAI or Gemini API key. The key stays on this '
+          'device.',
         ),
         trailing: FilledButton(
           onPressed: onOpenSettings,
